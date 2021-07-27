@@ -1,0 +1,1 @@
+# Network requirements for coffea-casa installation

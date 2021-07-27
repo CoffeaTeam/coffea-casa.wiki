@@ -1,0 +1,1 @@
+#XCache settings for coffea-casa

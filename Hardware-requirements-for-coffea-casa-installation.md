@@ -1,6 +1,7 @@
 # Hardware requirements for coffea-casa installation
 
-## Computing resources to be dedicated to users pods
+## Computing resources to be dedicated for central services and users pods
+
 
 ## Storage space for users
 

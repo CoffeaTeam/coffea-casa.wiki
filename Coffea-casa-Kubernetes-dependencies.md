@@ -26,9 +26,9 @@ $ kubectl apply -f https://github.com/bitnami-labs/sealed-secrets/releases/downl
 
 ## Cert-manager
 
-We deployed cert-manager directly in cert-manager namespace via Flux:
+We deployed cert-manager directly in cert-manager namespace via Flux. See settings below:
 
-cert-manager.yaml
+* cert-manager.yaml
 ```
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2beta1
@@ -53,7 +53,7 @@ spec:
       defaultIssuerKind: ClusterIssuer
       defaultIssuerGroup: cert-manager.io
 ```
-helm.yaml
+* helm.yaml
 ```
 ---
 apiVersion: source.toolkit.fluxcd.io/v1beta1
@@ -65,7 +65,7 @@ spec:
   interval: 10m
   url: https://charts.jetstack.io
 ```
-cluster-issues.yaml
+* cluster-issues.yaml
 ```
 # Lets Encrypt certificate issuers
 ---

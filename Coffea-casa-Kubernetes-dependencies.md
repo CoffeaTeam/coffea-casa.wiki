@@ -21,9 +21,6 @@ Also it is possible to install SealedSecret CRD, server-side controller into kub
 
 $ kubectl apply -f https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.16.0/controller.yaml
 
-
-## Rook and storageClass
-
 ## Cert-manager
 
 We deployed cert-manager directly in cert-manager namespace via Flux. See settings below:
@@ -100,5 +97,7 @@ spec:
           class: nginx
 ```
 
+## Rook and storageClass
 
 ## Traefik
+

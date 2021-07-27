@@ -1,1 +1,6 @@
-# Coffea-casa tokens
+# Coffea-casa secrets, credentions and tokens
+
+## CMS instance
+
+## Opendata instance
+

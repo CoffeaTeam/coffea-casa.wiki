@@ -20,5 +20,10 @@ spec:
   - daskworker
   tls:
     passthrough: true
+  routes:
+  - match: HostSNI(`placeholder.dask.coffea-dev.casa`)
+    services:
+    - name: placeholder.dask.coffea-dev.casa
+      port: 8786
 
 ```

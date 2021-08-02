@@ -5,7 +5,9 @@
 
 See more for information: https://github.com/CoffeaTeam/coffea-casa-config/issues/16
 
-For quick and dirty solution, please apply `ingressroutetcpfoo.yaml`  kubectl create -f jhub-secrets.yaml -n coffea-casa
+For quick and dirty solution, please apply  `kubectl create -f ingressroutetcpfoo.yaml -n coffea-casa`,
+
+where `ingressroutetcpfoo.yaml` is:
 
 ```
 apiVersion: traefik.containo.us/v1alpha1

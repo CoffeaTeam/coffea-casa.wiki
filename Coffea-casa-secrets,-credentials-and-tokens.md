@@ -18,6 +18,7 @@ First the POOL PASSWORD has to be base64 encoded to be a k8s secret:
 SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
 
 now create a yaml file with the base64 version of the POOL PASSWORD:
+> cat condor-poolpassword.yaml
 
 ```---
 apiVersion: v1
@@ -25,8 +26,33 @@ kind: Secret
 metadata:
   name: condor-token
 stringData:
-  token:SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
+  token: SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
 ```
+
+
+You should never commit a bare secret into git; rather, you should use kubeseal to create an encrypted, namespace specific yaml file to check in.  For example, if I wished to add this token to the namespace "cmsaf-example" I'd see the secret with my kubeseal certificate (see kubeseal docs) via:
+> kubeseal -o yaml -n cmsaf-example --cert kubeseal.pem < condor-poolpassword.yaml > flux/git/repo/cmsaf-example/condor-token.yaml
+
+If you examine the file, condor-token.yaml, it should look something like, but not exactly:
+```apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: condor-token
+  namespace: cmsaf-example
+spec:
+  encryptedData:
+    token: AgCEKYT2j5FwV6V3eQNCgmno0BLcmN/R9VCAC5jtoH/2YtmMyqmmcmnrrKSUteXJAnFWmEvRV0pEwzk8/y8zMMQLJGNZOu/XDG46E9lsMjhjYbcyXdJrRjfe5g8zaWdXVKGak6Rt+HtH5EAI7BasJozzbRAu0OWzBQ8h0l/11W2sPpYkl4xPzGRABQA87YyHLwK7TQMMILLS6PUYjwaO5d2GteJ/6BlBd+b4s+Qnu9UxRg7yAdxY1sVk+fMqAyebL/nh0dcuV5jjmJ/U5eZZUmeLIGv8GoLBl3sVv58bHy3o7EdAEEE6HqiD7lLHEoxAIqa4fHWHchY3oPiSil9I0HscHkqxzCgjkmZ+9tUoowmbUVtuEipxgupwZ0EgyM/O8Q4XjeZvsq3X8wrml1jwPFm68MX/CdglcY5SJocg3I2DtnwXde0GSStmbgg37y3FgQSc0itVAEO5u7i3l/ERXbWH6F9bqbHytSR1/lxmIuheW8RHoH/QC+Wb/F0a5bQUelpRBT/9BQmZP1Ug78cMAeZRVxpWD+CXupZbQQK401prXrCmor3g4Xzryjel7tuzeJacBarlHvSPTuIO/NDrixHpt1SeORiAK1VGsccVxlNFlLZsvkR6KCI0ShKjfn91mk51ul0lKje3q/scu4yb76KjZvpScE3QXvdIDIjZOMOmig4Wa3GYtihLYLaXssm153JzvAUMYUbVBiB/ws1WKGbgH0nwjXV0tVYNk/pnpx0dkQ==
+  template:
+    metadata:
+      creationTimestamp: null
+      name: condor-token
+      namespace: cmsaf-example
+```
+
+Note the secret name "condor-token" and the namespace that this secret is good for "cmsaf-example".
+
+
 
 ## CMS instance
 

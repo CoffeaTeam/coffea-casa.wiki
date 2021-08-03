@@ -25,7 +25,7 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: condor-token
-stringData:
+data:
   token: SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
 ```
 
@@ -51,6 +51,11 @@ spec:
 ```
 
 Note the secret name "condor-token" and the namespace that this secret is good for "cmsaf-example".
+
+If you are deploying the secret by hand a simple:
+> kubectl create -f condor-poolpassword.yaml
+
+will suffice.
 
 
 

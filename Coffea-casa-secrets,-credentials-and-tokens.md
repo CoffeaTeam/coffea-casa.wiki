@@ -9,15 +9,9 @@ Example: Creating and sealing the condor 'token'.
 
 Although the secret is called a 'token', the actual value placed in the secret is the POOL PASSWORD for the condor pool.  The logic of the hub creation script creates actual condor tokens from the POOL PASSWORD.  So do not generate a condor token and attempt to use that as your condor token in kubernetes.
 
-Building a sealed secret for the POOL PASSWORD: IAmNotARealPoolPassword
+Building a sealed secret for the POOL PASSWORD: SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
 
-First the POOL PASSWORD has to be base64 encoded to be a k8s secret:
-
-> echo "IAmNotARealPoolPassword" | base64
-
-SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
-
-now create a yaml file with the base64 version of the POOL PASSWORD:
+now create a yaml file with the POOL PASSWORD:
 > cat condor-poolpassword.yaml
 
 ```---
@@ -29,6 +23,7 @@ data:
   token: SUFtTm90QVJlYWxQb29sUGFzc3dvcmQK
 ```
 
+<Note the data: type. NOT StringData:, StringData: will result in the secret being set to the base64 encoded value of the secret and not work.>
 
 You should never commit a bare secret into git; rather, you should use kubeseal to create an encrypted, namespace specific yaml file to check in.  For example, if I wished to add this token to the namespace "cmsaf-example" I'd see the secret with my kubeseal certificate (see kubeseal docs) via:
 > kubeseal -o yaml -n cmsaf-example --cert kubeseal.pem < condor-poolpassword.yaml > flux/git/repo/cmsaf-example/condor-token.yaml

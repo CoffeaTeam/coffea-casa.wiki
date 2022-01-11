@@ -2,7 +2,7 @@
 
 A common request by users was to have a CVMFS repo mounted and readable from their notebook and workers.  The Tier-2 condor workers at Nebraska bind mount CVMFS to the job slot and have CVMFS available out-of-the-box, what is needed is a procedure to attach CVMFS to the notebook and sidecar in the analysis instance without using escalating privileges.
 
-We used the OSG's method of mounting CVMFS in a kubernetes environment K8S-CVMFS (https://github.com/opensciencegrid/osg-k8s-cvmfs).  These charts have two purposes.  First they create a daemonset of CVMFS daemons running on ALL the nodes of the K8s cluster to ensure that persistent volumes are available regardless of where K8s deploys the client container and provide a squid server in the K8s instance to reduce redundant traffic.  Second, the charts provide a way of creating PVs for the K8s client container to mount (required for each namespace wishing to mount CVMFS).
+We used the OSG's method of mounting CVMFS in a kubernetes environment K8S-CVMFS (https://github.com/opensciencegrid/osg-k8s-cvmfs).  These charts have two purposes.  First they create a daemonset of CVMFS daemons running on ALL the nodes of the K8s cluster to ensure that persistent volumes are available regardless of where K8s deploys the client container and a squid server in the K8s instance to reduce redundant traffic.  Second, the charts provide a way of creating PVs for the K8s client container to mount (required for each namespace wishing to mount CVMFS).
 
 Here we'll cover how to start the daemonset by hand and change the CMS-AF charts to allow for the notebook and sidecar to mount the CVMFS image.  Automation of the CVMFS stack is left as an exercise for the administrators of the K8s site.
 

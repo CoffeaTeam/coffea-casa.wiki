@@ -35,17 +35,18 @@ Include this yaml file into  kustomization.yaml so that it is picked up on deplo
 
 To create the namespace specific instance (ie the namespace where the casa deploy lives) you need to create a <namespace> directory in the top level of the osg-k8s-cvmfs charts.  For our  first attempt we wished to add CVMFS to the Casa deploy running in namespace cmsaf-dev. 
 
-`mkdir <your-namespace-here> ie.`
+mkdir <your-namespace-here> ie.
+
 `mkdir cmsaf-dev`
 
 In that directory create a kustomization.yaml that points to the cvmfs-pvcs directory:
 
-kustomization.yaml
-`namespace: cmsaf-dev`
-`namePrefix: cmsaf-dev-`
+kustomization.yaml:
 
-`bases:`
-  `- ../cvmfs-pvcs`
+    namespace: cmsaf-dev
+    namePrefix: cmsaf-dev-
+    bases:
+      - ../cvmfs-pvcs
 
 An experienced admin may be able to tailor this file/directory to not include unneeded CVMFS mounts but that task is again left to the reader.
 
@@ -62,22 +63,23 @@ Our initial, crude (we hope to change this in the future, but this works) way of
 
 .spec.values.singleuser.storage looks like:
 
-extraVolumes:
-  - name: cmsaf-dev-cvmfs-cms
-    persistentVolumeClaim:
-      claimName: cmsaf-dev-cvmfs-cms
-      readOnly: true
-extraVolumeMounts:
-  - mountPath: /cvmfs/cms.cern.ch
-    name: cmsaf-dev-cvmfs-cms
-    readOnly: true
+    extraVolumes:
+      - name: cmsaf-dev-cvmfs-cms
+        persistentVolumeClaim:
+          claimName: cmsaf-dev-cvmfs-cms
+          readOnly: true
+    extraVolumeMounts:
+      - mountPath: /cvmfs/cms.cern.ch
+        name: cmsaf-dev-cvmfs-cms
+        readOnly: true
 
 and
 .spec.values.singleuser.extraContainers[0].volumeMounts
 has the entry:
-- mountPath: /cvmfs/cms.cern.ch
-  name: cmsaf-dev-cvmfs-cms
-  readOnly: true
+
+      - mountPath: /cvmfs/cms.cern.ch
+        name: cmsaf-dev-cvmfs-cms
+        readOnly: true
 
 We found the readOnly flag being set to true in both was crucial.
 

@@ -21,6 +21,7 @@ This was all we needed to do to deploy the daemonset into Nebraska's AF instance
 3) deploy the daemonset into k8s
 
 `kubectl create namespace cvmfs`
+
 `kubectl apply -k cvmfs-daemonset -n cvmfs`
 
 Check to make sure the containers spin up and that the squid server is created.

@@ -1,0 +1,1 @@
+#Enabling CVMFS at coffea-casa AF

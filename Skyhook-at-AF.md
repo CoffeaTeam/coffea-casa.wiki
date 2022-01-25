@@ -114,7 +114,8 @@ spec:
   - ReadWriteMany
   resources:
     requests:
-      storage: 500Gi```
+      storage: 500Gi
+```
 
 # Add Ceph specific secrets in k8s
 

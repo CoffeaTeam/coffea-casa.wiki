@@ -150,10 +150,10 @@ spec:
 
 # Coffea-casa images supporting builtin Skyhook functionality
 
-We had been using for testing the next two centos7 images (I will update Ubuntu images as well):
+We had been using for testing the next two Ubuntu images (I will update CC7 images as well):
 
-* Dask Scheduler image https://github.com/CoffeaTeam/coffea-casa/tree/master/docker/coffea-casa-cc7
-* Dask Worker image https://github.com/CoffeaTeam/coffea-casa/tree/master/docker/coffea-casa-cc7-analysis
+* Dask Scheduler image https://github.com/CoffeaTeam/coffea-casa/tree/master/docker/coffea-casa
+* Dask Worker image https://github.com/CoffeaTeam/coffea-casa/tree/master/docker/coffea-casa-analysis
 
 Ceph configuration file in /home/cms-jovyan/.ceph/ceph.conf and both `fsid` and `keyring` values are populated based on values stores as Kubernetes SealedSecrets.
 

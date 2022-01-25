@@ -5,6 +5,8 @@ We need to use a Skyhook Ceph image in the Rook CRD [here](https://github.com/ro
 
 Currently, we are using as an image: `uccross/skyhookdm-arrow:v0.4.0`
 
+More documentation from Skyhook developers: https://github.com/uccross/skyhookdm-arrow-docker
+
 # Rook Ceph cluster configuration
 
 After the cluster is updated, we need to deploy a Pod with the PyArrow (with SkyhookFileFormat API) library installed to start interacting with the cluster. This can be achieved by following these steps:

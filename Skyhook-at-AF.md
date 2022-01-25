@@ -1,4 +1,4 @@
-# Separate Rook cluster @ UNL
+# Configuration of separate Rook cluster @ UNL: Ceph Docker image
 
 
 We need to use a Skyhook Ceph image in the Rook CRD [here](https://github.com/rook/rook/blob/master/cluster/examples/kubernetes/ceph/cluster.yaml#L24): `uccross/skyhookdm-arrow:vX.Y.Z`.

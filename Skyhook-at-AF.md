@@ -13,6 +13,9 @@ Update the ConfigMap with configuration options to be able to load the arrow CLS
   ```bash
   kubectl apply -f cls.yaml
   ```
+
+where `cls.yaml` is:
+
 ```
 apiVersion: v1
 kind: ConfigMap

@@ -5,7 +5,7 @@ We need to use a Skyhook Ceph image in the Rook CRD [here](https://github.com/ro
 
 Currently, we are using as an image: `uccross/skyhookdm-arrow:v0.4.0`
 
-# Kubernetes cluster configuration
+# Rook Ceph cluster configuration
 
 After the cluster is updated, we need to deploy a Pod with the PyArrow (with SkyhookFileFormat API) library installed to start interacting with the cluster. This can be achieved by following these steps:
 
@@ -43,7 +43,7 @@ metadata:
 
 ```
 
-Create a CephFS on the Rook cluster,
+Create a CephFS filesytem on the Rook cluster,
   ```bash
   kubectl create -f filesystem.yaml
  
@@ -68,7 +68,7 @@ spec:
     activeStandby: true
 ```
   
-Add specific cephfs storage class to be used within `rook-ceph-skyhookdm` namespace with a pool `cephfs-data0` in our case: 
+Add specific cephfs storage class `rook-cephfs` for Rook Ceph cluster to be used within `rook-ceph-skyhookdm` namespace (with Ceph pool named `cephfs-data0`) in our case: 
 ```
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -99,7 +99,7 @@ parameters:
 reclaimPolicy: Delete 
 ```
 
-Add PVC claim configuration that will be mounted in Coffea-casa Helm charts (in this example `rook-ceph-skyhookdm` is a namespace with a Skyhook specific Rook cluster): 
+Add PVC claim ` skyhook-pv-claim` configuration that will be mounted in Coffea-casa Helm charts (in this example for `rook-ceph-skyhookdm`  namespace and storage classname `rook-cephfs` for specific Rook cluster with enabled Skyhook): 
 ```
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -122,11 +122,11 @@ spec:
 Check `fsid` and `keyring` values in the Ceph configuration and Keyring from some OSD/MON Pod.
 
 ```bash
-  kubectl -n [namespace] cat [any-osd/mon-pod]:/var/lib/rook/[namespace]/[namespace].config
-  kubectl -n [namespace] cat [any-osd/mon-pod]:/var/lib/rook/[namespace]/client.admin.keyring
+  kubectl -n rook-ceph-skyhookdm cat [any-osd/mon-pod]:/var/lib/rook/rook-ceph-skyhookdm/rook-ceph-skyhookdm.config
+  kubectl -n rook-ceph-skyhookdm cat [any-osd/mon-pod]:/var/lib/rook/rook-ceph-skyhookdm/client.admin.keyring
   
 ```
-Please add found on the previous step `fsid` and `keyring` values as a SealedSecret:
+Please add found on the previous step `fsid` and `keyring` values as a SealedSecret for namespace where you are running AF and planning to mount Skyhook (`opendataaf-prod` in my case):
 
 ```
 apiVersion: bitnami.com/v1alpha1
@@ -159,7 +159,7 @@ Ceph configuration file in /home/cms-jovyan/.ceph/ceph.conf and both `fsid` and 
 
 # Integration in coffea-casa AF
 
-In Coffea-casa Helm charts please edit `values.yaml` before adding as secrets adding `fsid` and `keyring` from `ceph.conf`:
+In Coffea-casa Helm charts please edit `values.yaml` using `fsid` from SealedSecret as environment variable `SKYHOOK_CEPH_UUIDGEN` and `keyring` as ` SKYHOOK_CEPH_KEYRING` (see the step before if you forgot what is `fsid` and `keyring`):
 
 ```
     singleuser:
@@ -180,7 +180,7 @@ In Coffea-casa Helm charts please edit `values.yaml` before adding as secrets ad
               name: skyhook-secret
               key: keyring
 ``` 
-Also, don't forget to mount Skyhook:
+Also, don't forget to mount PVC with Skyhook to singleuser pod:
 ```
     singleuser:
       storage:

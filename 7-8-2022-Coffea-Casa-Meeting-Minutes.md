@@ -29,6 +29,7 @@ Prepping for [talk](https://indico.cern.ch/event/1180396/) next Thursday at 10:4
 - **Mat** will attempt to make ServiceX work nicely with the analysis.
 - **Mat** will test analysis on flat iron to help validate that the new hardware works.
 - **Mat** will (belatedly) look at the [dependency management plugin](https://github.com/CoffeaTeam/coffea-casa/issues/219) Andrew created to be up-to-date on the issue for the talk.
+- **Carl** or **Oksana** should look into [this issue](https://github.com/CoffeaTeam/coffea-casa/issues/308) ideally before the talk.
 
 ### Andrew
 Trying to get Workqueue plugged into coffea-casa.
@@ -85,12 +86,14 @@ Compiling the list of action items here.
 ##### Oksana
 - Look at the two topic discussions above.
 - Ask Carl about the ServiceX/flat iron issue that still needs to get addressed.
+- Take a look at [this isssue](https://github.com/CoffeaTeam/coffea-casa/issues/308) ideally before next Thursday
 ##### Brian
 - Look at the two topic discussions above.
 ##### Carl
 - Ask Ben about the "incoming" issue with Workqueue (see section above for more details).
 - Keep troubleshooting Condor (see section above for suggestions).
 - Work on Kubernetes scale-out.
+- Take a look at [this isssue](https://github.com/CoffeaTeam/coffea-casa/issues/308) ideally before next Thursday
 ##### Everyone
 - Contribute ideas for metrics on our discussion page!
 

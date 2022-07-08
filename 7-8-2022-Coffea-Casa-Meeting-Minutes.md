@@ -18,7 +18,7 @@ Continuing to work on coffea-casa metrics.
 - Durbar thinks custom metrics shouldn't be too difficult to implement. The above are just a starting point.
 
 ##### Action Items
-- We need to give more input on what sorts of metrics we want - the Dask/Jupyter ones are mostly systematic. Brian has many ideas, Mat has created a GitHub discussion to keep track. **Everybody** is encouraged to contribute if they have thoughts or suggestions. **Revisit next meeting.**
+- We need to give more input on what sorts of metrics we want - the Dask/Jupyter ones are mostly systematic. Brian has many ideas, Mat has created a [GitHub discussion](https://github.com/CoffeaTeam/coffea-casa/discussions/309) to keep track. **Everybody** is encouraged to contribute if they have thoughts or suggestions. **Revisit next meeting.**
 - **Durbar** will continue to make progress to implement the default metrics on coffea-casa in the mean time.
 
 ### Mat
